@@ -109,8 +109,8 @@ await runBars({
         else if (regime && z > 1.0) desired = 0.42;
         else if (!regime && z < -1.5 && retBps(10) > -30) desired = 0.28;
       }
-      band = 0.11;
-      interval = 6;
+      band = 0.15;
+      interval = 10;
       // Pacing: the race guardrail needs 20 filled orders in 240 bars, so if
       // fills lag a steady cadence, loosen the tactical thresholds once.
       const cadenceTarget = Math.floor((batch.seq + 1) / 11);
@@ -121,8 +121,8 @@ await runBars({
     } else {
       desired = slowRegime ? 0.95 : 0;
       if (slowRegime && z > 1.3) desired = 0.68;
-      band = 0.18;
-      interval = 14;
+      band = 0.22;
+      interval = 20;
     }
 
     if (batch.seq - lastOrderSeq < interval) return [];
